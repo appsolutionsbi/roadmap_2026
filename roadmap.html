@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>30-Day Business Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --surface2: #eeede8;
+    --border: rgba(0,0,0,0.07);
+    --border2: rgba(0,0,0,0.13);
+    --text: #1a1a18;
+    --muted: #888880;
+    --faint: #ccccca;
+
+    --green: #0d9b6e;
+    --green-bg: rgba(13,155,110,0.07);
+    --green-dim: rgba(13,155,110,0.22);
+
+    --blue: #1a72d4;
+    --blue-bg: rgba(26,114,212,0.07);
+    --blue-dim: rgba(26,114,212,0.22);
+
+    --purple: #6b52d4;
+    --purple-bg: rgba(107,82,212,0.07);
+    --purple-dim: rgba(107,82,212,0.22);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 3rem 2rem 2rem;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  h1 span { color: var(--muted); }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 2rem;
+  }
+
+  .overall-bar-wrap {
+    background: var(--surface2);
+    border-radius: 99px;
+    height: 4px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+  .overall-bar-fill {
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--green), var(--blue), var(--purple));
+    transition: width 0.4s ease;
+  }
+
+  .overall-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .overall-stat { display: flex; flex-direction: column; gap: 2px; }
+  .overall-stat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .overall-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab:hover { color: var(--text); background: var(--surface2); }
+  .tab.active-0 { border-color: var(--green-dim); background: var(--green-bg); color: var(--green); }
+  .tab.active-1 { border-color: var(--blue-dim); background: var(--blue-bg); color: var(--blue); }
+  .tab.active-2 { border-color: var(--purple-dim); background: var(--purple-bg); color: var(--purple); }
+
+  .tab-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  .track { max-width: 780px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  .track-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .track-progress-wrap {
+    flex: 1;
+    min-width: 200px;
+    background: var(--surface2);
+    border-radius: 99px;
+    height: 4px;
+    overflow: hidden;
+  }
+
+  .track-progress-fill {
+    height: 4px;
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  .track-progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .week { margin-bottom: 2rem; }
+
+  .week-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .week-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border2);
+  }
+
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    user-select: none;
+  }
+
+  .task:hover { background: var(--surface2); }
+  .task.done { opacity: 0.4; background: var(--bg); }
+
+  .checkbox {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--faint);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+    transition: all 0.15s;
+  }
+
+  .checkbox.checked-0 { background: var(--green); border-color: var(--green); }
+  .checkbox.checked-1 { background: var(--blue); border-color: var(--blue); }
+  .checkbox.checked-2 { background: var(--purple); border-color: var(--purple); }
+
+  .checkbox svg { display: none; }
+  .checkbox.checked-0 svg,
+  .checkbox.checked-1 svg,
+  .checkbox.checked-2 svg { display: block; }
+
+  .task-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .task.done .task-text { text-decoration: line-through; color: var(--muted); }
+
+  .reset-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.15s;
+    margin-top: 1.5rem;
+  }
+  .reset-btn:hover { color: var(--text); background: var(--surface2); }
+
+  @media (max-width: 500px) {
+    header, .track { padding-left: 1.25rem; padding-right: 1.25rem; }
+    h1 { font-size: 24px; }
+    .overall-stats { gap: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">LLC Growth Plan · 30-Day Roadmap</div>
+  <h1>Your Business <span>Action Plan</span></h1>
+  <p class="subtitle">3 tracks · 48 tasks · check them off as you go</p>
+
+  <div class="overall-bar-wrap">
+    <div class="overall-bar-fill" id="overall-fill" style="width:0%"></div>
+  </div>
+
+  <div class="overall-stats">
+    <div class="overall-stat">
+      <span class="overall-stat-num" id="stat-total">48</span>
+      <span class="overall-stat-label">Total tasks</span>
+    </div>
+    <div class="overall-stat">
+      <span class="overall-stat-num" id="stat-done">0</span>
+      <span class="overall-stat-label">Completed</span>
+    </div>
+    <div class="overall-stat">
+      <span class="overall-stat-num" id="stat-pct">0%</span>
+      <span class="overall-stat-label">Progress</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active-0" onclick="switchTab(0)">
+      <span class="tab-dot" style="background:var(--green)"></span>Apps & Passive Income
+    </button>
+    <button class="tab" onclick="switchTab(1)">
+      <span class="tab-dot" style="background:var(--blue)"></span>Sell to Local Businesses
+    </button>
+    <button class="tab" onclick="switchTab(2)">
+      <span class="tab-dot" style="background:var(--purple)"></span>AI & Consulting Offer
+    </button>
+  </div>
+</header>
+
+<div class="track" id="track-content"></div>
+
+<script>
+const COLORS = ['green','blue','purple'];
+const tracks = [
+  { title: 'Apps & Passive Income', weeks: [
+    { label: 'Week 1 — ASO overhaul', tasks: [
+      'Rewrite app titles and subtitles with high-value keywords (not your brand name)',
+      'Rewrite keyword fields for iOS — no spaces, no repeated words, comma-separated',
+      'Rewrite Google Play long descriptions (4,000 chars) using target keywords naturally',
+      'Redesign first 2 screenshots to show benefit, not just the UI',
+    ]},
+    { label: 'Week 2 — Fix retention', tasks: [
+      'Add push notifications with a real hook (report ready, streak alert, etc.)',
+      'Fix the empty state — add demo data or a clear "start here" prompt',
+      'Add one streak or progress mechanic (days used, goals hit, levels)',
+      'Test your day-1 flow: can a stranger understand the app in 60 seconds?',
+    ]},
+    { label: 'Week 3 — Monetization cleanup', tasks: [
+      'Add a $1.99 "Remove Ads" one-time IAP alongside your subscription',
+      'Tune interstitials: only after 2–3 actions, never on first session, 90s min interval',
+      'Add one rewarded video placement with a meaningful reward',
+      'Review subscription paywall — is the value clear within 3 seconds?',
+    ]},
+    { label: 'Week 4 — Content & distribution', tasks: [
+      'Record first short-form video: problem hook → app demo → CTA (15–30s)',
+      'Post to TikTok, Reels, and YouTube Shorts',
+      'Add a cross-promotion banner between your apps',
+      'Set up weekly tracking: impressions→downloads rate, D1/D7 retention, revenue per download',
+    ]},
+  ]},
+  { title: 'Sell to Local Businesses', weeks: [
+    { label: 'Week 1 — Pick your niche & build your demo', tasks: [
+      'Choose one niche: salons, gyms, restaurants, or contractors (pick the one nearest you)',
+      'Build a polished demo app for that niche using no-code tools (1–2 days max)',
+      'Write a one-sentence pitch: "An app keeps you on their phone, not just their browser"',
+      'Research 20 local businesses in that niche — name, owner name if possible, address',
+    ]},
+    { label: 'Week 2 — First outreach', tasks: [
+      'Walk into 5 businesses and show the demo on your phone — no deck, no pitch',
+      'Ask one question: "What do you wish your customers could do on their phone?"',
+      'Follow up by email or DM within 24h with a simple PDF one-pager',
+      'Set a price anchor: $500–$1,500 upfront + $75/mo maintenance',
+    ]},
+    { label: 'Week 3 — Close your first client', tasks: [
+      'Visit or call 5 more businesses from your list',
+      'Offer a "founding client" discount (20% off) to the first 2 who sign',
+      'Send a simple 1-page contract (use a free template from Docracy or similar)',
+      'Collect a 50% deposit before starting any work',
+    ]},
+    { label: 'Week 4 — Deliver & get a referral', tasks: [
+      'Deliver the first app — keep scope tight to what was agreed',
+      'Ask for a Google review or LinkedIn testimonial immediately after delivery',
+      'Ask: "Do you know any other business owners who might want this?"',
+      'Package your process into a repeatable template for the next client',
+    ]},
+  ]},
+  { title: 'AI & Consulting Offer', weeks: [
+    { label: 'Week 1 — Define your offer', tasks: [
+      'Pick one AI service to lead with: chatbot, automation, or AI feature integration',
+      "Write a plain-English description of what you do and who it's for (no jargon)",
+      'Set your pricing: $200–$500 for an audit, $1,500–$5,000 for a build',
+      'Create a simple one-page portfolio or landing page (use Carrd or Notion)',
+    ]},
+    { label: 'Week 2 — Find your first leads', tasks: [
+      'Post on LinkedIn: describe a problem you solved + what tool/AI you used',
+      'Join 2 Facebook groups or Slack communities where your target clients hang out',
+      'DM 10 people you already know who own or manage small businesses',
+      'Offer a free 30-min "AI audit" call — zero pressure, just diagnose their workflow',
+    ]},
+    { label: 'Week 3 — Build credibility fast', tasks: [
+      'Do 2–3 free or discounted audits and write up the findings as a PDF report',
+      'Post one "before/after" case study on LinkedIn (anonymized if needed)',
+      'Build one small AI demo relevant to your niche (chatbot, automator, summarizer)',
+      'Ask audit clients for a written testimonial to use on your portfolio',
+    ]},
+    { label: 'Week 4 — Convert to paid work', tasks: [
+      'Follow up with every audit client: "Want me to actually build this for you?"',
+      'Create a simple productized offer: fixed scope, fixed price, fixed timeline',
+      'Set a goal: 1 paid consulting client by end of day 30',
+      'Track your pipeline: leads contacted → audits done → proposals sent → closed',
+    ]},
+  ]},
+];
+
+const STORAGE_KEY = 'roadmap_v1_checked';
+let activeTab = 0;
+let checked = {};
+try { checked = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) {}
+
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checked)); } catch(e) {} }
+function key(t,w,i) { return `${t}-${w}-${i}`; }
+
+function switchTab(idx) {
+  activeTab = idx;
+  document.querySelectorAll('.tab').forEach((el, i) => {
+    el.className = 'tab' + (i === idx ? ' active-' + idx : '');
+  });
+  renderTrack();
+}
+
+function toggle(t,w,i) {
+  checked[key(t,w,i)] = !checked[key(t,w,i)];
+  save(); renderAll();
+}
+
+function countAll() {
+  let total = 0, done = 0;
+  tracks.forEach((tr,t) => tr.weeks.forEach((wk,w) => wk.tasks.forEach((_,i) => {
+    total++; if (checked[key(t,w,i)]) done++;
+  })));
+  return { total, done };
+}
+
+function countTrack(t) {
+  let total = 0, done = 0;
+  tracks[t].weeks.forEach((wk,w) => wk.tasks.forEach((_,i) => {
+    total++; if (checked[key(t,w,i)]) done++;
+  }));
+  return { total, done };
+}
+
+function renderOverall() {
+  const { total, done } = countAll();
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-pct').textContent = pct + '%';
+  document.getElementById('overall-fill').style.width = pct + '%';
+}
+
+function renderTrack() {
+  const track = tracks[activeTab];
+  const c = COLORS[activeTab];
+  const { total, done } = countTrack(activeTab);
+  const pct = total ? Math.round(done / total * 100) : 0;
+
+  let html = `<div class="track-header">
+    <div class="track-progress-wrap">
+      <div class="track-progress-fill" style="width:${pct}%;background:var(--${c})"></div>
+    </div>
+    <span class="track-progress-label" style="color:var(--${c})">${done} / ${total} tasks</span>
+  </div>`;
+
+  track.weeks.forEach((week, w) => {
+    const wDone = week.tasks.filter((_,i) => checked[key(activeTab,w,i)]).length;
+    html += `<div class="week"><div class="week-label">${week.label} · ${wDone}/${week.tasks.length}</div>`;
+    week.tasks.forEach((task, i) => {
+      const isDone = checked[key(activeTab,w,i)];
+      html += `<div class="task${isDone?' done':''}" onclick="toggle(${activeTab},${w},${i})">
+        <div class="checkbox${isDone?' checked-'+activeTab:''}">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+            <path d="M1 3.5L3.8 6.5L9 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="task-text">${task}</span>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  html += `<button class="reset-btn" onclick="resetTrack()">reset this track</button>`;
+  document.getElementById('track-content').innerHTML = html;
+}
+
+function resetTrack() {
+  tracks[activeTab].weeks.forEach((wk,w) => wk.tasks.forEach((_,i) => delete checked[key(activeTab,w,i)]));
+  save(); renderAll();
+}
+
+function renderAll() { renderOverall(); renderTrack(); }
+renderAll();
+</script>
+</body>
+</html>
